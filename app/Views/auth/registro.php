@@ -2,98 +2,91 @@
 
 <?= $this->section('contenido') ?>
 
-<div class="row justify-content-center w-100 g-0">
-    <div class="col-11 col-sm-10 col-md-8 col-lg-5">
-        <div class="card border-0 shadow-lg" style="border-radius: 20px;">
-            <div class="card-body p-4 p-md-5">
-                <div class="text-center mb-4">
-                    <i class="fa-solid fa-cookie-bite fa-3x cupcake-icon mb-2" style="color: var(--rosa-logo);"></i>
-                    <h3 class="fw-bold" style="color: var(--negro-logo);">Únete a Mi Costo Dulce</h3>
-                    <p class="text-muted small">Comienza a organizar tus costos hoy mismo</p>
+<div class="auth-container">
+    
+    <!-- LADO IZQUIERDO -->
+    <div class="auth-left">
+        <div class="auth-left-logo">
+            <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+            Punto Cocina
+        </div>
+        <div class="auth-left-center">
+            <img src="<?= base_url('assets/img/login-illustration.png') ?>" alt="Ilustración cocina">
+            <div class="subtitle">Tu espacio de trabajo</div>
+            <h1>Crea tu <br><span class="italic">negocio.</span></h1>
+            <p>Únete a los emprendedores que ya controlan sus costos y ganancias.</p>
+        </div>
+        <div class="auth-left-footer"><span class="dot"></span>Gestión para tu negocio gastronómico</div>
+    </div>
+
+    <!-- LADO DERECHO -->
+    <div class="auth-right">
+        <div class="auth-form-wrapper">
+            
+            <div class="auth-badge">
+                <i class="fa-solid fa-circle" style="font-size: 6px;"></i> Registro de cuenta
+            </div>
+
+            <h2>Crea tu<br>cuenta.</h2>
+            <p class="subtitle">Comienza a organizar tus costos hoy mismo.</p>
+
+            <?php if (session()->getFlashdata('error')): ?>
+                <div class="auth-alert error">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <div><?= session()->getFlashdata('error') ?></div>
+                </div>
+            <?php endif; ?>
+
+            <form action="<?= base_url('auth/registrar') ?>" method="POST">
+                <?= csrf_field() ?>
+
+                <div class="auth-label-row">
+                    <label for="nombre_negocio">Nombre del emprendimiento</label>
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-store"></i>
+                    <input type="text" name="nombre_negocio" id="nombre_negocio" placeholder="Ej: Dulce Capricho" required>
                 </div>
 
-                <?php if (session()->getFlashdata('error')): ?>
-                    <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 mb-3" role="alert" style="border-radius: 15px;">
-                        <div class="d-flex align-items-center">
-                            <i class="fa-solid fa-triangle-exclamation me-2 fs-5"></i>
-                            <div class="small">
-                            <?= session()->getFlashdata('error') ?>
-                            </div>
-                        </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                <?php endif; ?>
+                <div class="auth-label-row">
+                    <label for="email">Correo electrónico</label>
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" name="email" id="email" placeholder="tu@correo.com" required>
+                </div>
 
-<form action="<?= base_url('auth/registrar') ?>" method="POST"></form>
+                <div class="auth-label-row">
+                    <label for="password">Contraseña</label>
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" name="password" id="password" placeholder="Crea una clave" required>
+                </div>
 
-                <form action="<?= base_url('auth/registrar') ?>" method="POST">
-                    <?= csrf_field() ?>
+                <div class="auth-label-row">
+                    <label for="password_confirm">Confirmar contraseña</label>
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" name="password_confirm" id="password_confirm" placeholder="Repite tu clave" required>
+                </div>
 
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold">Nombre del Emprendimiento</label>
-                        <input type="text" name="nombre_negocio" class="form-control form-control-lg fs-6" placeholder="Ej: Dulce Capricho" required>
-                    </div>
+                <button type="submit" class="btn-auth-primary mt-2">
+                    Registrarme <i class="fa-solid fa-arrow-right"></i>
+                </button>
 
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold">Tu correo</label>
-                        <input type="email" name="email" class="form-control form-control-lg fs-6" placeholder="chef@reposteria.com" required>
-                    </div>
+                <div class="auth-footer">
+                    ¿Ya tienes cuenta? <a href="<?= base_url('login') ?>">Inicia sesión</a>
+                </div>
+            </form>
 
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label small fw-bold">Contraseña</label>
-                            <div class="input-group">
-                                <input type="password" name="password" id="password" class="form-control form-control-lg fs-6" placeholder="Crea una clave segura" required>
-                                <button class="btn btn-outline-secondary border-start-0" type="button" onclick="toggleView('password', 'icon-pass')" style="border-color: #dee2e6;">
-                                    <i class="fa-regular fa-eye" id="icon-pass"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6 mb-4">
-                            <label class="form-label small fw-bold">Confirmar Contraseña</label>
-                            <div class="input-group">
-                                <input type="password" name="password_confirm" id="password_confirm" class="form-control form-control-lg fs-6" placeholder="Repite tu clave" required>
-                                <button class="btn btn-outline-secondary border-start-0" type="button" onclick="toggleView('password_confirm', 'icon-confirm')" style="border-color: #dee2e6;">
-                                    <i class="fa-solid fa-eye" id="icon-confirm"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary w-100 btn-lg mb-3 shadow-sm fw-bold">
-                        Registrarme
-                    </button>
-
-                    <p class="text-center small mb-0">
-                        ¿Ya tienes cuenta? <a href="<?= base_url('login') ?>" class="text-rosa fw-bold text-decoration-none">Inicia sesión</a>
-                    </p>
-                </form>
-            </div>
         </div>
     </div>
 </div>
 
-<script>
-    function toggleView(inputId, iconId) {
-        const input = document.getElementById(inputId);
-        const icon = document.getElementById(iconId);
+<?= $this->endSection() ?>
 
-        if (input.type === 'password') {
-            // Condicional para mostrar contraseña, al cumplirse, significa que el input está en tipo "password" (Puntos negros).
-            input.type = 'text'; //Toma el tipo de entrada del input, y la convierte en tipo texto para mostrarla.
-            
-            // Usamos replace para cambiar el icono de forma moderna
-            icon.classList.replace('fa-eye', 'fa-eye-slash'); //Quita el ícono de ojo abierto y coloca el tachado.
-            icon.classList.replace('fa-regular', 'fa-solid'); 
-        } else {
-            // lo contraario, oculta la contraseña.
-            input.type = 'password'; //Convierte el tipo texto del input, en tipo password.
-            
-            icon.classList.replace('fa-eye-slash', 'fa-eye'); //Quita el ícono de ojo tachado y coloca el abierto.
-            icon.classList.replace('fa-solid', 'fa-regular');
-        }
-    }
-</script>
-
+<?= $this->section('styles') ?>
+<link rel="stylesheet" href="<?= base_url('assets/css/auth.css') ?>">
 <?= $this->endSection() ?>

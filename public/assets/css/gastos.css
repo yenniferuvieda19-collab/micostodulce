@@ -1,0 +1,128 @@
+/* =======================================================
+   ESTILOS ESPECÍFICOS: GASTOS INDIRECTOS
+   ======================================================= */
+
+.table-container {
+    background-color: #FFFFFF !important; 
+    border-radius: 16px;
+    border: 1px solid var(--borde-suave);
+    box-shadow: var(--sombra-suave);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.table-container-header {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--borde-suave);
+    flex-wrap: wrap;
+    gap: 1rem;
+    background-color: #FFFFFF !important;
+}
+
+.table-container .table {
+    background-color: #FFFFFF !important;
+    margin-bottom: 0;
+}
+
+.table-container .table thead th {
+    background-color: #FBF9F6 !important; 
+    color: var(--texto-gris);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--borde-suave);
+    padding: 1rem;
+}
+
+.table-container .table tbody td {
+    padding: 1.2rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.table-container .table tbody tr:hover {
+    background-color: var(--crema-suave) !important;
+}
+
+/* Badges de categorías (Pastel) */
+.badge-categoria {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid transparent;
+}
+
+.badge-categoria.delivery {
+    background-color: #E3F2FD;
+    color: #1976D2;
+    border-color: #BBDEFB;
+}
+
+.badge-categoria.servicios {
+    background-color: #FBF4E6;
+    color: #C2A046;
+    border-color: #F2E8D5;
+}
+
+.badge-categoria.empaques {
+    background-color: #EBF1E8;
+    color: #4A8B5A;
+    border-color: #DDE8D8;
+}
+
+.badge-categoria.otro {
+    background-color: #F5F3F0;
+    color: #7A6E6C;
+    border-color: #EAE3DB;
+}
+
+/* Botones de acción */
+.btn-action {
+    background: #FFFFFF;
+    border: 1px solid var(--borde-suave);
+    color: var(--texto-gris);
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.btn-action:hover {
+    background: var(--crema-suave);
+    color: var(--vino);
+    border-color: var(--borde-medio);
+}
+
+.btn-action.btn-eliminar:hover {
+    color: #B94A48;
+    background: #FCF4F4;
+    border-color: #F2E3E5;
+}
+
+/* Formularios */
+.custom-input {
+    background-color: #FBF9F6;
+    border: 1px solid var(--borde-suave);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    transition: all 0.2s;
+}
+
+.custom-input:focus {
+    background-color: #FFFFFF;
+    border-color: var(--vino);
+    box-shadow: 0 0 0 3px rgba(123, 30, 41, 0.08);
+}

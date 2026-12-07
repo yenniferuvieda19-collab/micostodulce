@@ -2,149 +2,174 @@
 
 <?= $this->section('contenido') ?>
 
-<style>
-    body {
-        background-image: linear-gradient(rgba(255, 255, 255, 0.75),
-                rgba(255, 255, 255, 0.75)),
-            url('<?= base_url('assets/img/backgrounds/fondo-login.jpg') ?>') !important;
-        background-size: cover !important;
-        background-position: center !important;
-        background-attachment: fixed !important;
-        background-repeat: no-repeat !important;
-    }
+<?php if (session()->getFlashdata('mensaje')): ?>
+    <div id="flash-mensaje-exito" data-mensaje="<?= session()->getFlashdata('mensaje') ?>" style="display:none;"></div>
+<?php endif; ?>
 
-    main, .wrapper, #content {
-        background: transparent !important;
-    }
+<?php if (session()->getFlashdata('error')): ?>
+    <div id="flash-mensaje-error" data-mensaje="<?= session()->getFlashdata('error') ?>" style="display:none;"></div>
+<?php endif; ?>
 
-    .dashboard-container {
-        background: transparent !important;
-        width: 100% !important;
-        min-height: 100vh;
-        padding-top: 1rem;
-        padding-bottom: 3rem;
-    }
+<div class="container-fluid px-0">
 
-    .glass-card {
-        background-color: rgba(255, 255, 255, 0.9) !important;
-        backdrop-filter: blur(8px);
-        border-radius: 20px;
-        border: none !important;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
-    }
-</style>
-
-<div class="dashboard-container">
-    <div class="container">
-
-        <?php if (session()->getFlashdata('mensaje')): ?>
-            <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 mb-4" role="alert" style="border-radius: 15px; background-color: #d1f7ec; color: #0f5132;">
-                <i class="fa-solid fa-circle-check me-2"></i>
-                <?= session()->getFlashdata('mensaje') ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <!-- Encabezado (Hero) -->
+    <div class="page-hero mb-4 bg-white">
+        <div class="row align-items-end">
+            <div class="col-lg-8">
+                <div class="header-icon bg-pastel-rosa text-vino mb-3" style="width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fa-solid fa-blender"></i>
+                </div>
+                <span class="eyebrow" style="color: var(--vino); opacity: 0.8;">Inventario activo</span>
+                <h1 class="mt-2 mb-2">Control de Producción</h1>
+                <p>Conoce el stock disponible y el valor de cada lote elaborado.</p>
             </div>
-        <?php endif; ?>
-
-        <?php if (session()->getFlashdata('error')): ?>
-            <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 mb-4" role="alert" style="border-radius: 15px; background-color: #f8d7da; color: #842029;">
-                <i class="fa-solid fa-circle-exclamation me-2"></i>
-                <?= session()->getFlashdata('error') ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        <?php endif; ?>
-
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
-            <div class="flex-shrink-0">
-                <h2 class="fw-bold mb-0 text-nowrap" style="font-family: 'Quicksand', sans-serif; font-weight: 700; color: #825a42;">
-                    <i class="fa-solid fa-dolly me-2"></i>Producción Activa
-                </h2>
-            </div>
-
-            <div class="d-flex flex-wrap gap-2 w-100 w-md-auto ms-md-auto justify-content-md-end">
-                <a href="<?= base_url('panel') ?>" class="btn rounded-pill px-3 px-md-4 shadow-sm fw-bold bg-white text-dark border flex-fill flex-md-grow-0">
-                    <i class="fa-solid fa-arrow-left me-1 me-md-2"></i>Regresar
-                </a>
-                
-                <a href="<?= base_url('inventario/crear') ?>" class="btn rounded-pill px-4 shadow-sm fw-bold text-white flex-fill flex-md-grow-0" 
-                   style="background-color: #825a42; border: none;">
-                    <i class="fa-solid fa-plus me-1 me-md-2"></i>Nueva Producción
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <a href="<?= base_url('inventario/crear') ?>" class="btn btn-primary btn-nuevo">
+                    <i class="fa-solid fa-plus me-2"></i> Nueva producción
                 </a>
             </div>
         </div>
+    </div>
 
-        <div class="glass-card p-0 overflow-hidden">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="bg-light">
-                        <tr style="font-size: 0.85rem; color: #666; text-transform: uppercase;">
-                            <th class="px-4 py-3">PRODUCTO / RECETA</th>
-                            <th class="py-3">FECHA PRODUCCIÓN</th>
-                            <th class="py-3">STOCK DISPONIBLE</th>
-                            <th class="py-3">GANANCIA TOTAL</th>
-                            <th class="py-3">COSTO UNITARIO</th>
-                            <th class="py-3 text-center">ACCIONES</th>
-                        </tr>
-                    </thead>
-                    <tbody style="font-size: 0.9rem;">
-                        <?php if(!empty($producciones) && is_array($producciones)): ?>
-                            <?php foreach ($producciones as $p): ?>
+    <!-- Tarjetas de Estadísticas -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card card-hover">
+                <div class="stat-icon vino"><i class="fa-solid fa-layer-group"></i></div>
+                <div class="stat-info">
+                    <h4><?= count($producciones ?? []) ?></h4>
+                    <small>Lotes registrados</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card card-hover">
+                <div class="stat-icon verde"><i class="fa-solid fa-boxes-stacked"></i></div>
+                <div class="stat-info">
+                    <?php 
+                        $totalUnidades = 0;
+                        if(!empty($producciones)) {
+                            foreach($producciones as $p) { $totalUnidades += $p['cantidad_producida']; }
+                        }
+                    ?>
+                    <h4><?= $totalUnidades ?></h4>
+                    <small>Unidades disponibles</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card card-hover">
+                <div class="stat-icon amarillo"><i class="fa-solid fa-sack-dollar"></i></div>
+                <div class="stat-info">
+                    <?php 
+                        $totalInvertido = 0;
+                        if(!empty($producciones)) {
+                            foreach($producciones as $p) { $totalInvertido += ($p['costo_unitario'] * $p['cantidad_producida']); }
+                        }
+                    ?>
+                    <h4>$ <?= number_format($totalInvertido, 2, ',', '.') ?></h4>
+                    <small>Valor de producción</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de Producción -->
+    <div class="table-container">
+        <div class="table-container-header">
+            <div>
+                <span class="eyebrow" style="color: var(--vino); opacity: 0.8;">Vista general</span>
+                <h4 class="mb-0 fw-bold mt-1" style="font-family: 'Playfair Display', serif;">Listado de producción</h4>
+                <small class="text-muted"><?= count($producciones ?? []) ?> registros</small>
+            </div>
+            
+            <!-- Buscador -->
+            <div class="search-box">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                    <input type="text" class="form-control" placeholder="Buscar...">
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Producto / Receta</th>
+                        <th class="text-center">Fecha Prod.</th>
+                        <th class="text-center">Stock</th>
+                        <th class="text-center">Costo Unit.</th>
+                        <th class="text-center">Ganancia Est.</th>
+                        <th class="text-end pe-4">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (!empty($producciones)): ?>
+                        <?php foreach ($producciones as $index => $prod): ?>
+                            <?php
+                            $colores = ['rosa', 'beige', 'verde'];
+                            $colorClass = $colores[$index % 3];
+                            $nombreReceta = $prod['nombre_postre'] ?? $prod['nombre_receta'] ?? 'Sin nombre';
+                            
+                            // Cálculo de ganancia estimada (Precio venta - Costo)
+                            $recetaModel = new \App\Models\RecetaModel();
+                            $recetaInfo = $recetaModel->find($prod['Id_receta']);
+                            $precioSug = $recetaInfo ? $recetaInfo['precio_venta_sug'] : 0;
+                            $gananciaTotal = $precioSug - $prod['costo_unitario']; 
+                            ?>
                             <tr>
-                                <td class="px-4 py-3">
-                                    <i class="fa-solid fa-cake-candles me-2" style="color: #f26185;"></i> 
-                                    <span class="fw-bold"><?= esc($p['nombre_postre'] ?? $p['nombre_receta'] ?? 'Producto') ?></span>
-                                </td>
-                                <td class="py-3"><?= date('d/m/Y', strtotime($p['fecha_produccion'])) ?></td>
-                                <td class="py-3">
-                                    <span class="badge rounded-pill px-3" style="background-color: rgba(22, 194, 232, 0.1); color: #16c2e8; border: 1px solid #16c2e8;">
-                                        <?= $p['cantidad_producida'] ?? $p['stock_disponible'] ?? '0' ?> uds
-                                    </span>
-                                </td>
-                                <td class="py-3 text-success fw-bold">$ <?= number_format($p['costo_adicional_total'] ?? $p['pvp_sugerido'] ?? 0, 2) ?></td>
-                                <td class="py-3 fw-bold text-muted">$ <?= number_format($p['costo_unitario'] ?? 0, 2) ?></td>
-                                
-                                <td class="py-3">
-                                    <div class="d-flex justify-content-center align-items-center gap-2">
-                                        <?php $id_limpio = $p['Id_produccion'] ?? $p['id'] ?? null; ?>
-
-                                        <?php if ($id_limpio): ?>
-                                            <a href="<?= base_url('inventario/ver/' . $id_limpio) ?>" 
-                                               class="btn btn-sm rounded-pill px-3 fw-bold" 
-                                               style="background-color: rgba(22, 194, 232, 0.1); color: #16c2e8; border: 1px solid #16c2e8; transition: all 0.2s;" 
-                                               title="Ver detalle">
-                                                <i class="fa-solid fa-eye me-1"></i> Ver
-                                            </a>
-
-                                            <a href="<?= base_url('inventario/eliminar/' . $id_limpio) ?>" 
-                                               class="btn btn-sm rounded-pill px-3 fw-bold" 
-                                               style="background-color: rgba(220, 53, 69, 0.1); color: #dc3545; border: 1px solid #dc3545; transition: all 0.2s;" 
-                                               onclick="return confirm('¿Estás seguro de que deseas eliminar este registro de producción?')"
-                                               title="Eliminar">
-                                                <i class="fa-solid fa-trash"></i>
-                                            </a>
-                                        <?php else: ?>
-                                            <span class="text-muted small">Sin ID</span>
-                                        <?php endif; ?>
+                                <td class="ps-4" data-label="Producto">
+                                    <div class="d-flex align-items-center">
+                                        <div class="insumo-icon <?= $colorClass ?>">
+                                            <i class="fa-solid fa-cake-candles"></i>
+                                        </div>
+                                        <span class="fw-semibold text-dark"><?= esc($nombreReceta) ?></span>
                                     </div>
                                 </td>
-                            </tr>
-                            <?php endforeach; ?>
-                        <?php else: ?>
-                            <tr>
-                                <td colspan="6" class="text-center py-5 text-muted">
-                                    <i class="fa-solid fa-box-open d-block fs-1 mb-2 opacity-25"></i>
-                                    No hay producciones activas registradas.
+                                <td class="text-center text-muted" data-label="Fecha">
+                                    <?= date('d/m/Y', strtotime($prod['fecha_produccion'])) ?>
+                                </td>
+                                <td class="text-center" data-label="Stock">
+                                    <span class="badge-presentacion"><?= esc($prod['cantidad_producida']) ?> und</span>
+                                </td>
+                                <td class="text-center fw-bold text-muted" data-label="Costo Unit.">
+                                    $<?= number_format($prod['costo_unitario'], 2, '.', ',') ?>
+                                </td>
+                                <td class="text-center fw-bold" data-label="Ganancia" style="color: var(--success);">
+                                    $<?= number_format($gananciaTotal, 2, '.', ',') ?>
+                                </td>
+                                <td class="text-end pe-4" data-label="Acciones">
+                                    <a href="<?= base_url('inventario/ver/' . $prod['Id_produccion']) ?>" class="btn-action" title="Ver detalle">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </a>
+                                    <button data-url="<?= base_url('inventario/eliminar/' . $prod['Id_produccion']) ?>" class="btn-action btn-eliminar" title="Eliminar">
+                                        <i class="fa-regular fa-trash-can"></i>
+                                    </button>
                                 </td>
                             </tr>
-                        <?php endif; ?>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="mt-3 px-2 text-muted">
-            <small style="font-family: 'Quicksand', sans-serif;">Recetas listas para la venta en inventario</small>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="fa-solid fa-box-open d-block fs-2 mb-3 opacity-25"></i>
+                                No hay producciones activas registradas.
+                            </td>
+                        </tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
         </div>
     </div>
 </div>
 
+<?= $this->endSection() ?>
+
+<?= $this->section('styles') ?>
+<link rel="stylesheet" href="<?= base_url('assets/css/ingredientes.css') ?>">
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="<?= base_url('assets/js/inventario.js') ?>"></script>
 <?= $this->endSection() ?>

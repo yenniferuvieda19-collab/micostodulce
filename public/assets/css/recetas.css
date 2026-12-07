@@ -1,0 +1,305 @@
+/* =======================================================
+   ESTILOS ESPECÍFICOS DE RECETAS
+   ======================================================= */
+
+/* Encabezado (Hero) */
+.page-hero {
+    background-color: #FFFFFF !important;
+    border-radius: 20px;
+    padding: 2.5rem 3rem;
+    border: 1px solid var(--borde-suave);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.page-hero .header-icon {
+    font-size: 1.2rem;
+    color: var(--texto-oscuro);
+    margin-bottom: 1rem;
+}
+
+.page-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--texto-oscuro);
+}
+
+.page-hero p {
+    color: var(--texto-gris);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* Tarjetas de Recetas (Fichas) */
+.receta-card {
+    background-color: var(--blanco-tarjeta);
+    border: 1px solid var(--borde-suave) !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.receta-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.06) !important;
+}
+
+.ficha-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--texto-gris);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    z-index: 2;
+}
+
+.receta-header-pastel {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 0;
+}
+
+.receta-bg-1 { background-color: #FDF4F4; }
+.receta-bg-2 { background-color: #FDF8E8; }
+.receta-bg-3 { background-color: #F0F7F1; }
+
+.receta-svg-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 1.5px dashed #DBCECE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+}
+
+.receta-cubiertos {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 3rem;
+    opacity: 0.4;
+}
+
+.receta-body {
+    padding: 1.5rem;
+    background-color: #FFFFFF;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.receta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    margin-bottom: 1.5rem;
+}
+
+.receta-detalle {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    color: var(--texto-gris);
+    margin-bottom: 0.8rem;
+}
+
+.receta-detalle strong {
+    color: var(--texto-oscuro);
+    font-weight: 600;
+}
+
+.receta-divisor {
+    border-top: 1px dashed #DBCECE;
+    margin: 1.2rem 0;
+}
+
+.btn-editar-receta {
+    background-color: #FFFFFF;
+    border: 1px solid #DBCECE;
+    color: var(--texto-oscuro);
+    border-radius: 50px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-editar-receta:hover {
+    background-color: var(--crema-fondo);
+    border-color: var(--texto-oscuro);
+}
+
+/* =======================================================
+   ESTILOS: VER RECETA
+   ======================================================= */
+.view-recipe-card {
+    background-color: #FFFFFF !important;
+    border-radius: 20px;
+    border: 1px solid var(--borde-suave);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    padding: 3rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.view-recipe-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    margin-bottom: 0.5rem;
+}
+
+.badge-porciones {
+    background-color: #FBF9F6;
+    color: var(--texto-gris);
+    border: 1px solid var(--borde-suave);
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+}
+
+.ingredient-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ingredient-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--borde-suave);
+    color: var(--texto-oscuro);
+    font-size: 1rem;
+}
+
+.ingredient-list li:last-child {
+    border-bottom: none;
+}
+
+.ingredient-list li span:last-child {
+    font-weight: 600;
+    color: var(--texto-gris);
+}
+
+/* Cajas de Costo y Precio */
+.price-box {
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.price-box.costo {
+    background-color: #FCF5F6;
+    border: 1px solid #F2E3E5;
+}
+
+.price-box.precio {
+    background-color: #EBF1E8;
+    border: 1px solid #DDE8D8;
+}
+
+/* Etiquetas (Píldoras) */
+.price-box .box-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+.price-box.costo .box-label { 
+    background-color: #F9E8E8; /* Rosa pastel */
+    color: #9F3A35; /* Vino */
+}
+
+.price-box.precio .box-label { 
+    background-color: #E8F0E6; /* Verde pastel */
+    color: #4A8B5A; /* Verde oscuro */
+}
+
+/* Números grandes */
+.price-box .box-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.price-box.costo .box-value { color: #7B1E29; } /* Vino oscuro */
+.price-box.precio .box-value { color: #4A8B5A; } /* Verde */
+
+.price-box .box-subtext {
+    font-size: 0.85rem;
+    color: var(--texto-gris);
+}
+
+.btn-volver {
+    background-color: #FFFFFF;
+    border: 1px solid var(--borde-suave);
+    color: var(--texto-oscuro);
+    border-radius: 50px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-volver:hover {
+    background-color: var(--crema-suave);
+    color: var(--vino);
+}
+
+/* =======================================================
+   RESPONSIVE (Móviles)
+   ======================================================= */
+@media (max-width: 768px) {
+    .page-hero {
+        padding: 1.5rem;
+        text-align: center;
+    }
+    .page-hero h1 {
+        font-size: 2.2rem;
+    }
+    .btn-nuevo-container {
+        position: relative !important;
+        margin: 1.5rem 0 0 0 !important;
+        text-align: center;
+    }
+    .btn-nuevo-container .btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,285 @@
+/* =======================================================
+   ESTILOS: AUTENTICACIÓN (LOGIN / REGISTRO / RECUPERAR)
+   ======================================================= */
+
+body.auth-page-body {
+    background-color: #FDFBF7;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden; /* Evita scroll en la página de login */
+}
+
+.auth-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* --- LADO IZQUIERDO (Vino Oscuro) --- */
+.auth-left {
+    display: none; /* Oculto en móvil por defecto */
+    width: 50%;
+    background-color: #5C1822; /* Color vino de la imagen */
+    background-image: 
+        radial-gradient(circle at center, rgba(255,255,255,0.03) 0%, transparent 70%),
+        url('data:image/svg+xml;utf8,<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.05)"/></svg>');
+    color: white;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3rem;
+    position: relative;
+}
+
+.auth-left-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #FFFFFF;
+}
+
+.auth-left-logo .logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-left-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -5rem;
+}
+
+.auth-left-center img {
+    width: 250px;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.auth-left-center .subtitle {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #DBCECE;
+    margin-bottom: 1rem;
+}
+
+.auth-left-center h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    line-height: 1.1;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #FFFFFF;
+}
+
+.auth-left-center h1 .italic {
+    font-style: italic;
+    color: #E8D5D5;
+}
+
+.auth-left-center p {
+    color: #DBCECE;
+    font-size: 0.9rem;
+    max-width: 300px;
+    line-height: 1.6;
+}
+
+.auth-left-footer {
+    font-size: 0.8rem;
+    color: #DBCECE;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1.5rem;
+}
+
+.auth-left-footer .dot {
+    width: 6px;
+    height: 6px;
+    background-color: #E8D5D5;
+    border-radius: 50%;
+}
+
+/* --- LADO DERECHO (Blanco) --- */
+.auth-right {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.auth-form-wrapper {
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #F9E8E8;
+    color: #7B1E29;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+}
+
+.auth-form-wrapper h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #2E2523;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+}
+
+.auth-form-wrapper p.subtitle {
+    color: #7A6E6C;
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+}
+
+/* Formularios */
+.auth-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.auth-label-row label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #2E2523;
+    margin: 0;
+}
+
+.auth-label-row a {
+    font-size: 0.8rem;
+    color: #7B1E29;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-input-group {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.auth-input-group i.fa-envelope,
+.auth-input-group i.fa-lock,
+.auth-input-group i.fa-user {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #A89A96;
+    font-size: 1rem;
+}
+
+.auth-input-group .toggle-password {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #A89A96;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.auth-input-group input {
+    width: 100%;
+    padding: 0.9rem 1rem 0.9rem 2.8rem;
+    border: 1px solid #E8DFD8;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #2E2523;
+    background-color: #FFFFFF;
+    transition: border-color 0.2s;
+}
+
+.auth-input-group input:focus {
+    outline: none;
+    border-color: #7B1E29;
+    box-shadow: 0 0 0 3px rgba(123, 30, 41, 0.1);
+}
+
+.auth-input-group input::placeholder {
+    color: #A89A96;
+}
+
+/* Botones */
+.btn-auth-primary {
+    width: 100%;
+    background-color: #7B1E29;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-auth-primary:hover {
+    background-color: #5C1822;
+}
+
+.auth-footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #7A6E6C;
+    border-top: 1px solid #E8DFD8;
+    padding-top: 1.5rem;
+}
+
+.auth-footer a {
+    color: #7B1E29;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Errores */
+.auth-alert {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.auth-alert.error { background-color: #FCF5F6; color: #B94A48; border: 1px solid #F2E3E5; }
+.auth-alert.success { background-color: #EBF1E8; color: #4A8B5A; border: 1px solid #DDE8D8; }
+
+/* --- RESPONSIVE --- */
+@media (min-width: 992px) {
+    .auth-left { display: flex; }
+    .auth-right { width: 50%; padding: 3rem; }
+}

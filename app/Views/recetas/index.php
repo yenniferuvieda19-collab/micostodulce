@@ -2,239 +2,122 @@
 
 <?= $this->section('contenido') ?>
 
-<div class="dashboard-container">
-    <div class="container">
+<!-- Capturamos los mensajes flash del controlador para que el JS los lea -->
+<?php if (session()->getFlashdata('mensaje_exito')): ?>
+    <div id="flash-mensaje-exito" data-mensaje="<?= session()->getFlashdata('mensaje_exito') ?>" style="display:none;"></div>
+<?php endif; ?>
 
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
-    <div class="flex-shrink-0">
-        <h2 class="fw-bold mb-1 text-nowrap" style="color: var(--azul-logo);">
-            <i class="fa-solid fa-book-open me-2"></i>Mis Recetas
-        </h2>
-        <p class="text-muted mb-0">Calcula costos y define tus precios de venta.</p>
-    </div>
-    
-    <div class="d-flex flex-wrap gap-2 w-100 w-md-auto ms-md-auto justify-content-md-end">
-        <a href='<?= base_url('panel') ?>' class="btn rounded-pill px-3 px-md-4 shadow-sm fw-bold bg-white text-dark border flex-fill flex-md-grow-0">
-            <i class="fa-solid fa-arrow-left me-1 me-md-2"></i>Regresar
-        </a>
+<?php if (session()->getFlashdata('error')): ?>
+    <div id="flash-mensaje-error" data-mensaje="<?= session()->getFlashdata('error') ?>" style="display:none;"></div>
+<?php endif; ?>
 
-        <a href="<?= base_url('recetas/crear') ?>" class="btn btn-primary rounded-pill px-3 px-md-4 shadow-sm fw-bold flex-fill flex-md-grow-0" style="background-color: var(--azul-logo); border:none;">
-            <i class="fa-solid fa-plus me-1 me-md-2"></i>Nueva Receta
-        </a>
-    </div>
-</div>
+<div class="container-fluid px-0">
 
-        <?php if (empty($recetas)): ?>
-            <div class="text-center py-5">
-                <i class="fa-solid fa-book-open fa-3x text-muted mb-3 opacity-50"></i>
-                <h5 class="text-muted">No tienes recetas creadas aún.</h5>
-                <p class="text-secondary small">¡Crea la primera para empezar a calcular tus ganancias!</p>
+    <!-- Encabezado (Hero) con fondo blanco -->
+    <div class="page-hero mb-4 bg-white">
+        <div class="row align-items-end">
+            <div class="col-lg-8">
+                <div class="header-icon bg-pastel-rosa text-vino mb-3" style="width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <span class="eyebrow" style="color: var(--vino); opacity: 0.8;">Cuaderno de cocina</span>
+                <h1 class="mt-2 mb-2">Mis recetas</h1>
+                <p>Define tus costos y precios por porción antes de producir.</p>
             </div>
-        <?php else: ?>
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <a href="<?= base_url('recetas/crear') ?>" class="btn btn-primary btn-nuevo">
+                    <i class="fa-solid fa-plus me-2"></i> Nueva receta
+                </a>
+            </div>
+        </div>
+    </div>
 
-            <div class="row g-4">
-                <?php foreach ($recetas as $receta): ?>
+    <!-- Contenido -->
+    <?php if (empty($recetas)): ?>
+        <div class="text-center py-5">
+            <i class="fa-solid fa-book-open fa-3x text-muted mb-3 opacity-25"></i>
+            <h5 class="text-muted">No tienes recetas creadas aún.</h5>
+            <p class="text-secondary small">¡Crea la primera para empezar a calcular tus ganancias!</p>
+        </div>
+    <?php else: ?>
+        <div class="row g-4">
+            <?php foreach ($recetas as $index => $receta): ?>
+                <?php
+                $colorClass = 'receta-bg-' . (($index % 3) + 1);
+                $numFicha = str_pad($index + 1, 2, '0', STR_PAD_LEFT);
+                $porciones = ($receta['porciones'] > 0) ? $receta['porciones'] : 1;
+                $costoTotal = $receta['costo_ingredientes'];
+                $precioVenta = $receta['precio_venta_sug'];
+                
+                $costoPorcion = $costoTotal / $porciones;
+                $precioPorcion = $precioVenta / $porciones;
+                $gananciaPorcion = $precioPorcion - $costoPorcion;
+                ?>
 
-                    <?php
-                    $costoTotal  = $receta['costo_ingredientes'];
-                    $precioVenta = $receta['precio_venta_sug'];
-                    $porciones   = ($receta['porciones'] > 0) ? $receta['porciones'] : 1;
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card receta-card position-relative">
+                        <div class="ficha-label">FICHA <?= $numFicha ?></div>
 
-                    $costoPorcion = $costoTotal / $porciones;
-                    $precioPorcionBase = $precioVenta / $porciones;
-                    
-                    // Se mantiene el precio real de la porción sin el 20% extra
-                    $precioPorcionVenta = $precioPorcionBase;
-                    ?>
-
-                    <div class="col-md-6 col-lg-4">
-                        <div class="card border-0 shadow-sm h-100 hover-shadow transition-all">
-
-                            <div class="card-header bg-white border-bottom-0 pt-4 px-4 d-flex justify-content-between align-items-start">
-                                <div>
-                                    <a href="<?= base_url('recetas/ver/' . $receta['Id_receta']) ?>" class="text-decoration-none">
-                                        <h5 class="fw-bold text-dark mb-1 hover-link"><?= esc($receta['nombre_postre']) ?></h5>
-                                    </a>
-                                    
-                                    <span class="badge bg-light text-secondary border">
-                                        <?php if ($porciones == 1): ?>
-                                            <i class="fa-solid fa-cake-candles me-1"></i> Venta Unitaria
-                                        <?php else: ?>
-                                            <i class="fa-solid fa-chart-pie me-1"></i> <?= esc($receta['porciones']) ?> Porciones
-                                        <?php endif; ?>
-                                    </span>
+                        <!-- Cabecera Pastel -->
+                        <div class="receta-header-pastel <?= $colorClass ?>">
+                            <div class="receta-cubiertos">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 2v20M17 2v20M7 2v6a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V2M7 12v2a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2v-2"/></svg>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 2v20M17 2c-3 0-5 2-5 5v5h5"/></svg>
+                            </div>
+                            <div class="receta-svg-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M3 10h18M5 10v11M19 10v11M12 3v7M8 6l4-3 4 3"/><path d="M5 10h14a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z"/></svg>
+                            </div>
+                        </div>
+                        
+                        <div class="receta-body">
+                            <h4 class="receta-title"><?= esc($receta['nombre_postre']) ?></h4>
+                            
+                            <div class="mt-auto">
+                                <div class="receta-detalle">
+                                    <span>Costo por porción</span>
+                                    <strong><?= number_format($costoPorcion, 2, ',', '.') ?> $</strong>
                                 </div>
-
-                                <div class="d-flex gap-2">
-                                    <a href="<?= base_url('recetas/editar/' . $receta['Id_receta']) ?>"
-                                        class="btn btn-sm btn-outline-primary border-0" title="Editar">
-                                        <i class="fa-solid fa-pen"></i>
-                                    </a>
-                                    
-                                    <a href="<?= base_url('recetas/borrar/' . $receta['Id_receta']) ?>"
-                                        class="btn btn-sm btn-outline-danger border-0 btn-eliminar"
-                                        title="Eliminar">
-                                        <i class="fa-solid fa-trash"></i>
-                                    </a>
+                                <div class="receta-detalle">
+                                    <span>Precio por porción</span>
+                                    <strong><?= number_format($precioPorcion, 2, ',', '.') ?> $</strong>
+                                </div>
+                                <div class="receta-divisor"></div>
+                                <div class="receta-detalle align-items-center">
+                                    <span>Ganancia por porción</span>
+                                    <strong style="color: #4A8B5A; font-size: 1.05rem;"><?= number_format($gananciaPorcion, 2, ',', '.') ?> $</strong>
                                 </div>
                             </div>
 
-                            <div class="card-body px-4 pb-4">
-
-                                <div class="mb-3 p-3 rounded-3" style="background-color: #fff5f5; border: 1px solid #ffcccc;">
-                                    <div class="mb-2">
-                                        <span class="badge bg-danger">COSTO DE INVERSIÓN</span>
-                                    </div>
-
-                                    <?php if ($porciones == 1): ?>
-                                        <div class="text-center">
-                                            <small class="text-muted d-block" style="font-size: 0.7rem;">COSTO TOTAL</small>
-                                            <span class="fw-bold text-danger fs-5">$ <?= number_format($costoTotal, 2, '.', ',') ?></span>
-                                        </div>
-                                    <?php else: ?>
-                                        <div class="row text-center">
-                                            <div class="col-6 border-end border-danger-subtle">
-                                                <small class="text-muted d-block" style="font-size: 0.7rem;">TOTAL LOTE</small>
-                                                <span class="fw-bold text-danger">$ <?= number_format($costoTotal, 2, '.', ',') ?></span>
-                                            </div>
-                                            <div class="col-6">
-                                                <small class="text-muted d-block" style="font-size: 0.7rem;">C/U (COSTO)</small>
-                                                <span class="fw-bold text-danger">$ <?= number_format($costoPorcion, 2, '.', ',') ?></span>
-                                            </div>
-                                        </div>
-                                    <?php endif; ?>
-                                </div>
-
-                                <div class="p-3 rounded-3" style="background-color: #f0fff4; border: 1px solid #c3e6cb;">
-                                    <div class="mb-2">
-                                        <span class="badge bg-success">PRECIO VENTA SUGERIDO</span>
-                                    </div>
-                                    
-                                    <?php if ($porciones == 1): ?>
-                                        <div class="text-center">
-                                            <small class="text-muted d-block" style="font-size: 0.7rem;">PRECIO UNITARIO</small>
-                                            <h3 class="fw-bold text-success mb-0">$ <?= number_format($precioVenta, 2, '.', ',') ?></h3>
-                                        </div>
-                                    <?php else: ?>
-                                        <div class="row text-center align-items-center">
-                                            <div class="col-5 border-end border-success-subtle">
-                                                <small class="text-muted d-block" style="font-size: 0.65rem;">LOTE COMPLETO</small>
-                                                <h6 class="fw-bold text-success mb-0 opacity-75">$ <?= number_format($precioVenta, 2, '.', ',') ?></h6>
-                                            </div>
-                                            <div class="col-7">
-                                                <small class="text-success fw-bold d-block" style="font-size: 0.7rem;">PRECIO INDIVIDUAL</small>
-                                                <h4 class="fw-bold text-success mb-0">$ <?= number_format($precioPorcionVenta, 2, '.', ',') ?></h4>
-                                            </div>
-                                        </div>
-                                    <?php endif; ?>
-                                </div>
-
+                            <div class="mt-4">
+                                <a href="<?= base_url('recetas/editar/' . $receta['Id_receta']) ?>" class="btn btn-editar-receta w-100 justify-content-center">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                                    Editar receta
+                                </a>
+                            </div>
+                            
+                            <div class="d-flex justify-content-center mt-2 gap-3">
+                                <a href="<?= base_url('recetas/ver/' . $receta['Id_receta']) ?>" class="text-muted small text-decoration-none" title="Ver detalle">
+                                    <i class="fa-solid fa-eye"></i> Ver
+                                </a>
+                                <button data-url="<?= base_url('recetas/borrar/' . $receta['Id_receta']) ?>" class="btn btn-link text-muted small text-decoration-none p-0 btn-eliminar" title="Eliminar">
+                                    <i class="fa-solid fa-trash"></i> Eliminar
+                                </button>
                             </div>
                         </div>
                     </div>
-                <?php endforeach; ?>
-            </div>
-
-        <?php endif; ?>
-    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
 </div>
 
-<style>
-    body {
-        background-image: linear-gradient(rgba(255, 255, 255, 0.75),
-                rgba(255, 255, 255, 0.75)),
-            url('<?= base_url('assets/img/backgrounds/fondo-login.jpg') ?>') !important;
-        background-size: cover !important;
-        background-position: center !important;
-        background-attachment: fixed !important;
-        background-repeat: no-repeat !important;
-    }
+<?= $this->endSection() ?>
 
-    main, .wrapper, #content {
-        background: transparent !important;
-    }
-
-    .dashboard-container {
-        background: transparent !important;
-        width: 100% !important;
-        min-height: 100vh;
-        padding-top: 1rem;
-        padding-bottom: 3rem;
-    }
-
-    .card {
-        background-color: rgba(255, 255, 255, 0.9) !important;
-        backdrop-filter: blur(8px);
-        border-radius: 15px;
-        border: none !important;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
-    }
-
-    .hover-shadow:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 .8rem 2rem rgba(0, 0, 0, .15) !important;
-    }
-
-    .transition-all {
-        transition: all 0.3s ease;
-    }
-
-    .hover-link:hover {
-        color: var(--azul-logo) !important;
-    }
-</style>
-
+<?= $this->section('styles') ?>
+<link rel="stylesheet" href="<?= base_url('assets/css/recetas.css') ?>">
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const botonesEliminar = document.querySelectorAll('.btn-eliminar');
-
-        botonesEliminar.forEach(boton => {
-            boton.addEventListener('click', function(e) {
-                e.preventDefault();
-                const urlBorrar = this.getAttribute('href');
-
-                Swal.fire({
-                    title: '¿Eliminar esta receta?',
-                    text: "Se borrarán todos los cálculos asociados.",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Sí, eliminar',
-                    cancelButtonText: 'Cancelar',
-                    reverseButtons: true
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        window.location.href = urlBorrar;
-                    }
-                });
-            });
-        });
-
-        // --- BLOQUE PARA MOSTRAR ERROR SI LA RECETA ESTÁ EN USO ---
-        <?php if (session()->getFlashdata('error')): ?>
-            Swal.fire({
-                icon: 'error',
-                title: 'Atención',
-                text: '<?= session()->getFlashdata('error') ?>',
-                confirmButtonColor: '#3085d6',
-            });
-        <?php endif; ?>
-
-        // Bloque para mensajes de éxito (opcional, para consistencia visual)
-        <?php if (session()->getFlashdata('mensaje')): ?>
-            Swal.fire({
-                icon: 'success',
-                title: '¡Hecho!',
-                text: '<?= session()->getFlashdata('mensaje') ?>',
-                timer: 2000,
-                showConfirmButton: false
-            });
-        <?php endif; ?>
-    });
-</script>
+<script src="<?= base_url('assets/js/recetas.js') ?>"></script>
 <?= $this->endSection() ?>

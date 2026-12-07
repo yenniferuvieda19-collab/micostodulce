@@ -1,62 +1,727 @@
-/* VARIABLES DE COLOR (Dulce Capricho) */
-:root { 
-    --rosa-logo: #f26185;
-    --azul-logo: #16c2e8;
-    --marron-logo: #825a42;
-    --negro-logo: #212121;
-    --fondo-suave: #f4f9fa;
+/* =======================================================
+   PUNTO COCINA — Sistema de Diseño Global
+   ======================================================= */
+
+:root {
+    /* --- Paleta principal --- */
+    --vino: #7B1E29;
+    --vino-hover: #5F1620;
+    --marron-oscuro: #4A2E2A;
+    --marron-medio: #6A4A44;
+    --marron-suave: #8C6F69;
+
+    /* --- Fondos --- */
+    --crema-fondo: #F7F2ED;
+    --crema-suave: #FBF7F2;
+    --beige-tarjeta: #FFFFFF;
+    --rosa-pastel: #F9E8E8;
+    --verde-pastel: #E8F0E6;
+    --amarillo-pastel: #F5EDDC;
+    --durazno-pastel: #F2E2DA;
+
+    /* --- Textos --- */
+    --texto-oscuro: #2E2523;
+    --texto-gris: #7A6E6C;
+    --texto-claro: #A89A96;
+
+    /* --- Bordes y sombras --- */
+    --borde-suave: #ECE5DE;
+    --borde-medio: #DDD3C9;
+    --sombra-suave: 0 2px 8px rgba(74, 46, 42, 0.04);
+    --sombra-media: 0 4px 16px rgba(74, 46, 42, 0.06);
+    --sombra-fuerte: 0 8px 24px rgba(74, 46, 42, 0.10);
+
+    /* --- Estados --- */
+    --success: #4A8B5A;
+    --warning: #C2A046;
+    --danger: #B94A48;
+    --info: #5C9C9C;
+
+    /* --- Alias legacy (compatibilidad con vistas antiguas) --- */
+    --rosa-logo: var(--vino);
+    --azul-logo: var(--marron-oscuro);
+    --marron-logo: var(--marron-oscuro);
+    --negro-logo: var(--texto-oscuro);
+    --vino-botones: var(--vino);
 }
 
-body { 
-    background-color: var(--fondo-suave); 
+/* =======================================================
+   BASE
+   ======================================================= */
+* {
+    box-sizing: border-box;
 }
 
-.navbar { 
-    background-color: var(--rosa-logo) !important; 
-    border-bottom: 3px solid var(--marron-logo); 
+html, body {
+    margin: 0;
+    padding: 0;
 }
 
-.btn-primary { 
-    background-color: var(--marron-logo) !important; 
-    border: none !important; 
-    transition: all 0.3s ease;
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--crema-fondo);
+    color: var(--texto-oscuro);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
 }
 
-.btn-primary:hover { 
-    background-color: var(--negro-logo) !important; 
-    transform: translateY(-1px);
+body.auth-bg {
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(123, 30, 41, 0.02) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(194, 160, 70, 0.02) 0%, transparent 40%),
+        linear-gradient(rgba(247, 242, 237, 0.92), rgba(247, 242, 237, 0.92)),
+        url('../img/backgrounds/fondo-login.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
 }
 
-/* CARD LOGIN / REGISTRO */
-.auth-bg .card {
-    background-color: rgba(255, 255, 255, 0.92); 
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    border: none;
+.app-background {
+    flex: 1;
 }
 
-/* INPUTS CON OJITO */
-.input-group input {
-    border-right: none !important;
+/* =======================================================
+   TIPOGRAFÍA
+   ======================================================= */
+h1, h2, h3, h4, h5, h6, .brand-text, .font-serif {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    letter-spacing: -0.01em;
 }
 
-.toggle-password {
-    border-left: none !important;
-    background-color: white !important;
-    border: 1px solid #dee2e6;
-    color: var(--marron-logo);
-    cursor: pointer;
+h1 { font-size: 2.6rem; line-height: 1.1; }
+h2 { font-size: 2rem; line-height: 1.15; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.05rem; }
+
+.font-serif-italic {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--vino);
+}
+
+.text-muted { color: var(--texto-gris) !important; }
+.text-vino { color: var(--vino) !important; }
+.text-success { color: var(--success) !important; }
+
+.eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--texto-gris);
+}
+
+/* =======================================================
+   NAVBAR
+   ======================================================= */
+.custom-navbar {
+    background-color: var(--beige-tarjeta) !important;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--borde-suave);
+    box-shadow: var(--sombra-suave);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.logo-circle {
+    background-color: var(--vino);
+    color: #FFFFFF;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
-    padding: 0 12px;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(123, 30, 41, 0.25);
 }
 
-.input-group:focus-within .form-control, 
-.input-group:focus-within .toggle-password {
-    border-color: var(--azul-logo) !important;
-    box-shadow: 0 0 0 0.25rem rgba(22, 194, 232, 0.25);
+.brand-text {
+    color: var(--vino) !important;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
-.text-end, .text-center {
-    font-variant-numeric: tabular-nums;
+/* Links */
+.custom-nav-links .nav-link {
+    color: var(--marron-medio);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    letter-spacing: 0.01em;
+}
+
+.custom-nav-links .nav-link:hover {
+    background-color: var(--rosa-pastel);
+    color: var(--vino);
+}
+
+.custom-nav-links .nav-link.active {
+    background-color: var(--rosa-pastel);
+    color: var(--vino);
+    font-weight: 600;
+}
+
+.custom-nav-links .nav-link i {
+    opacity: 0.75;
+    font-size: 0.85em;
+}
+
+/* Notificaciones y avatar */
+.btn-notify {
+    background: transparent;
+    border: none;
+    color: var(--marron-medio);
+    font-size: 1.1rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.btn-notify:hover {
+    background-color: var(--rosa-pastel);
+    color: var(--vino);
+}
+
+.user-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px 4px 4px;
+    border-radius: 50px;
+    background-color: var(--crema-suave);
+    border: 1px solid var(--borde-suave);
+}
+
+.avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--vino);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.user-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--texto-oscuro);
+}
+
+.user-role {
+    font-size: 0.7rem;
+    color: var(--texto-gris);
+}
+
+.btn-logout {
+    color: var(--marron-medio);
+    font-size: 1.05rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.btn-logout:hover {
+    background-color: var(--rosa-pastel);
+    color: var(--vino);
+}
+
+/* =======================================================
+   BOTONES
+   ======================================================= */
+.btn {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.6rem 1.3rem;
+    transition: all 0.2s ease;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+}
+
+.btn-primary {
+    background-color: var(--vino) !important;
+    border: none !important;
+    color: #FFFFFF !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--vino-hover) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(123, 30, 41, 0.25);
+}
+
+.btn-outline-primary {
+    border: 1px solid var(--vino);
+    color: var(--vino);
+    background: transparent;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--vino);
+    color: #FFFFFF;
+}
+
+.btn-light {
+    background-color: var(--beige-tarjeta);
+    border: 1px solid var(--borde-medio);
+    color: var(--marron-medio);
+}
+
+.btn-light:hover {
+    background-color: var(--crema-suave);
+    border-color: var(--borde-medio);
+    color: var(--texto-oscuro);
+}
+
+.btn-white {
+    background-color: #FFFFFF;
+    border: 1px solid var(--borde-medio);
+    color: var(--texto-oscuro);
+}
+
+.btn-white:hover {
+    background-color: var(--crema-suave);
+}
+
+.btn-link {
+    color: var(--texto-gris);
+    text-decoration: none;
+}
+
+.btn-link:hover {
+    color: var(--vino);
+}
+
+/* =======================================================
+   TARJETAS
+   ======================================================= */
+.card {
+    background-color: var(--beige-tarjeta);
+    border: 1px solid var(--borde-suave);
+    border-radius: 16px;
+    box-shadow: var(--sombra-suave) !important;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover {
+    box-shadow: var(--sombra-media) !important;
+}
+
+.card-transparente {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 20px !important;
+    border: 1px solid rgba(236, 229, 222, 0.6) !important;
+}
+
+/* =======================================================
+   FORMULARIOS
+   ======================================================= */
+.form-control, .form-select {
+    border: 1px solid var(--borde-suave);
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    font-size: 0.9rem;
+    background-color: var(--crema-suave);
+    color: var(--texto-oscuro);
+    transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--vino);
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(123, 30, 41, 0.08);
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--marron-medio);
+    margin-bottom: 0.4rem;
+}
+
+.custom-input {
+    background-color: var(--crema-suave);
+    border: 1px solid var(--borde-suave);
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+}
+
+.custom-input:focus {
+    border-color: var(--vino);
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(123, 30, 41, 0.08);
+}
+
+.input-group-text {
+    background-color: var(--crema-suave);
+    border: 1px solid var(--borde-suave);
+    color: var(--marron-medio);
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* =======================================================
+   TABLAS
+   ======================================================= */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: var(--crema-suave);
+    margin-bottom: 0;
+    color: var(--texto-oscuro);
+}
+
+.table thead th {
+    background-color: transparent !important;
+    color: var(--texto-gris);
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    border-bottom: 1px solid var(--borde-suave);
+    padding: 1rem;
+}
+
+.table tbody td {
+    padding: 1.1rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--borde-suave);
+    color: var(--texto-oscuro);
+    font-size: 0.875rem;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-hover tbody tr:hover {
+    background-color: var(--crema-suave);
+}
+
+/* =======================================================
+   BADGES
+   ======================================================= */
+.badge {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    padding: 0.4em 0.75em;
+    border-radius: 6px;
+}
+
+.badge-soft-vino {
+    background-color: var(--rosa-pastel);
+    color: var(--vino);
+    border: 1px solid rgba(123, 30, 41, 0.12);
+}
+
+.badge-soft-success {
+    background-color: var(--verde-pastel);
+    color: var(--success);
+    border: 1px solid rgba(74, 139, 90, 0.15);
+}
+
+.badge-soft-warning {
+    background-color: var(--amarillo-pastel);
+    color: var(--warning);
+    border: 1px solid rgba(194, 160, 70, 0.2);
+}
+
+/* =======================================================
+   PAGE HERO (encabezados de página)
+   ======================================================= */
+.page-hero {
+    background-color: var(--beige-tarjeta);
+    border-radius: 20px;
+    padding: 2.5rem 3rem;
+    border: 1px solid var(--borde-suave);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.page-hero::after {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    border: 1.5px dashed var(--borde-medio);
+    border-radius: 50%;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.page-hero h1 {
+    font-size: 2.6rem;
+    margin-bottom: 0.5rem;
+}
+
+.page-hero p {
+    color: var(--texto-gris);
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+.page-hero .header-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: var(--rosa-pastel);
+    color: var(--vino);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+/* =======================================================
+   STAT CARDS (tarjetas de estadísticas)
+   ======================================================= */
+.stat-card {
+    background-color: var(--beige-tarjeta);
+    border: 1px solid var(--borde-suave);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.2s ease;
+}
+
+.stat-card:hover {
+    box-shadow: var(--sombra-media);
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.stat-icon.vino { background-color: var(--rosa-pastel); color: var(--vino); }
+.stat-icon.verde { background-color: var(--verde-pastel); color: var(--success); }
+.stat-icon.amarillo { background-color: var(--amarillo-pastel); color: var(--warning); }
+.stat-icon.durazno { background-color: var(--durazno-pastel); color: var(--marron-medio); }
+
+.stat-info h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    margin: 0;
+    line-height: 1.1;
+}
+
+.stat-info small {
+    color: var(--texto-gris);
+    font-size: 0.75rem;
+    display: block;
+    margin-top: 2px;
+}
+
+/* =======================================================
+   BOTONES DE ACCIÓN (iconos)
+   ======================================================= */
+.btn-action {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid var(--borde-suave);
+    background-color: #FFFFFF;
+    color: var(--marron-medio);
+    transition: all 0.2s;
+    text-decoration: none;
+    padding: 0;
+}
+
+.btn-action:hover {
+    background-color: var(--crema-suave);
+    color: var(--vino);
+    border-color: var(--borde-medio);
+}
+
+/* =======================================================
+   UTILIDADES
+   ======================================================= */
+.dashboard-container {
+    min-height: 100vh;
+    padding-top: 1rem;
+    padding-bottom: 3rem;
+}
+
+.border-dashed {
+    border: 1.5px dashed var(--borde-medio) !important;
+    background: transparent;
+    color: var(--marron-medio);
+    font-weight: 600;
+    border-radius: 12px;
+}
+
+.border-dashed:hover {
+    border-color: var(--vino) !important;
+    color: var(--vino);
+    background-color: var(--rosa-pastel);
+}
+
+.cursor-pointer { cursor: pointer; }
+
+.rounded-4 { border-radius: 16px !important; }
+.rounded-5 { border-radius: 20px !important; }
+
+/* =======================================================
+   RESPONSIVE
+   ======================================================= */
+@media (max-width: 768px) {
+    h1 { font-size: 1.9rem; }
+    h2 { font-size: 1.5rem; }
+    .page-hero { padding: 1.75rem 1.5rem; }
+    .page-hero h1 { font-size: 1.8rem; }
+    .stat-card { padding: 1.1rem; }
+    .stat-info h4 { font-size: 1.3rem; }
+}
+/* =======================================================
+   ACTUALIZACIÓN: TARJETAS INTERNAS, HOVER Y TONOS PASTEL
+   ======================================================= */
+
+/* Animación general para tarjetas clicables (hover de elevación) */
+.card-hover {
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+}
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-media) !important;
+}
+
+/* Bloques internos con tonos pastel de la imagen */
+.bg-pastel-rosa {
+    background-color: #FCF5F6 !important; /* Fondo de la calculadora */
+    border: 1px solid #F2E3E5 !important;
+}
+
+.bg-pastel-verde {
+    background-color: #EBF1E8 !important; /* Fondo de "Consejo dulce" */
+    border: none !important;
+}
+
+.bg-pastel-beige {
+    background-color: #FBF9F6 !important; /* Fondo de inputs o listas */
+    border: 1px solid #EFE9E3 !important;
+}
+
+/* Caja de precio en la calculadora (Textura de cuadrícula de la imagen) */
+.price-panel {
+    background-color: #F4E8E5;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.6) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.6) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border-radius: 16px;
+    padding: 2rem;
+}
+
+/* Íconos de los accesos rápidos */
+.quick-link {
+    background-color: #FFFFFF;
+    border: 1px solid var(--borde-suave);
+    transition: all 0.2s ease;
+    text-decoration: none;
+    color: var(--texto-oscuro);
+}
+.quick-link:hover {
+    background-color: var(--crema-suave);
+    border-color: var(--borde-medio);
+    color: var(--vino);
+    transform: translateX(4px); /* Desplazamiento sutil */
+}
+.quick-link i.fa-chevron-right {
+    transition: transform 0.2s ease;
+}
+.quick-link:hover i.fa-chevron-right {
+    transform: translateX(3px);
+    color: var(--vino);
+}
+
+/* Botones circulares (como el de la varita mágica) */
+.btn-icon-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.8);
+    color: var(--success);
+    border: none;
+    transition: all 0.2s ease;
+}
+.btn-icon-circle:hover {
+    background-color: #FFFFFF;
+    transform: scale(1.05);
+}
+/* =======================================================
+   FIX: BOTÓN HAMBURGUESA EN MÓVILES
+   ======================================================= */
+
+/* Estilo del botón en sí (borde sutil y fondo transparente) */
+.navbar-toggler {
+    border: 1px solid var(--borde-suave) !important;
+    padding: 0.5rem 0.6rem;
+    border-radius: 8px;
+    background-color: transparent;
+    transition: all 0.2s ease;
+}
+
+.navbar-toggler:hover {
+    background-color: var(--rosa-pastel);
+    border-color: var(--borde-medio) !important;
+}
+
+/* Color de las rayitas (hamburguesa) */
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%237B1E29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.5' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    width: 1.5em;
+    height: 1.5em;
+}
+
+/* Desactivar el contorno feo al hacer clic */
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(123, 30, 41, 0.15) !important;
+    outline: none;
 }

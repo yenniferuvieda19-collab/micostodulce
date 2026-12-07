@@ -2,103 +2,95 @@
 
 <?= $this->section('contenido') ?>
 
-<style>
-    body {
-        background-image: linear-gradient(rgba(255, 255, 255, 0.75),
-                rgba(255, 255, 255, 0.75)),
-            url('<?= base_url('assets/img/backgrounds/fondo-login.jpg') ?>') !important;
-        background-size: cover !important;
-        background-position: center !important;
-        background-attachment: fixed !important;
-        background-repeat: no-repeat !important;
-    }
+<div class="container-fluid px-0 py-4">
 
-    main, .wrapper, #content {
-        background: transparent !important;
-    }
-
-    .dashboard-container {
-        min-height: 100vh;
-        padding-top: 1rem;
-        padding-bottom: 3rem;
-        background: transparent !important;
-    }
-
-    /* Efecto para la ficha de detalle */
-    .card-detalle {
-        background-color: rgba(255, 255, 255, 0.9) !important;
-        backdrop-filter: blur(10px);
-        border-radius: 20px !important;
-        overflow: hidden;
-    }
-
-    /* Estilo para que no se vea blanco sólido en el print */
-    @media print {
-        body { background: white !important; }
-        .card-detalle { background: white !important; backdrop-filter: none; border: 1px solid #ddd !important; }
-        .btn { display: none; } /* Ocultar botones al imprimir */
-    }
-</style>
-
-<div class="dashboard-container">
-    <div class="container py-4">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <a href="<?= base_url('inventario') ?>" class="btn btn-outline-secondary rounded-pill bg-white">
-                <i class="fa-solid fa-arrow-left me-2"></i>Volver al Inventario
+    <!-- Barra superior de acciones -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3" style="max-width: 900px; margin: 0 auto;">
+        <div>
+            <a href="<?= base_url('inventario') ?>" class="btn btn-volver text-decoration-none shadow-sm">
+                <i class="fa-solid fa-arrow-left me-2"></i> Volver al Inventario
             </a>
-            <button onclick="window.print()" class="btn btn-light rounded-pill shadow-sm">
-                <i class="fa-solid fa-print me-2"></i>Imprimir Ficha
+        </div>
+        <div>
+            <button onclick="window.print()" class="btn btn-volver shadow-sm">
+                <i class="fa-solid fa-print me-2"></i> Imprimir Ficha
             </button>
         </div>
+    </div>
 
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <div class="card card-detalle border-0 shadow-lg">
-                    <div class="p-4 text-white text-center" style="background-color: var(--rosa-logo);">
-                        <i class="fa-solid fa-cake-candles fs-1 mb-2"></i>
-                        <h2 class="fw-bold mb-0">Detalle de Producción</h2>
-                        <p class="mb-0 opacity-75">Control de Inventario - Mi Costo Dulce</p>
-                    </div>
+    <!-- Tarjeta Blanca Principal -->
+    <div class="view-recipe-card">
+        
+        <!-- Encabezado de la receta -->
+        <div class="text-center mb-5">
+            <div class="header-icon bg-pastel-rosa text-vino mb-3 mx-auto" style="width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                <i class="fa-solid fa-utensils fs-3"></i>
+            </div>
+            <h1 class="view-recipe-title"><?= esc($p['nombre_postre'] ?? $p['nombre_receta']) ?></h1>
+            <span class="badge-porciones">
+                <i class="fa-regular fa-calendar me-2 text-muted"></i>Elaborado el <?= date('d/m/Y', strtotime($p['fecha_produccion'])) ?>
+            </span>
+        </div>
 
-                    <div class="card-body p-5 bg-transparent">
-                        <div class="row mb-4">
-                            <div class="col-sm-6">
-                                <label class="text-muted small text-uppercase fw-bold">Producto</label>
-                                <h3 class="fw-bold" style="color: #003366;"><?= esc($p['nombre_receta']) ?></h3>
-                            </div>
-                            <div class="col-sm-6 text-sm-end">
-                                <label class="text-muted small text-uppercase fw-bold">Fecha de Elaboración</label>
-                                <p class="h5"><?= date('d/m/Y', strtotime($p['fecha_produccion'])) ?></p>
-                            </div>
-                        </div>
-
-                        <hr class="my-4" style="border-style: dashed;">
-
-                        <div class="row g-4 text-center">
-                            <div class="col-md-4">
-                                <div class="p-3 border rounded-3 bg-light shadow-sm">
-                                    <label class="d-block small text-muted">Stock</label>
-                                    <span class="h4 fw-bold"><?= $p['cantidad_producida'] ?></span>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="p-3 border rounded-3 bg-light text-danger shadow-sm">
-                                    <label class="d-block small opacity-75">Inversión de receta</label>
-                                    <span class="h4 fw-bold">$<?= number_format($p['costo_total_lote'], 2) ?></span>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="p-3 border rounded-3 text-white shadow-sm" style="background-color: #003366;">
-                                    <label class="d-block small opacity-75">PVP Total</label>
-                                    <span class="h4 fw-bold">$<?= number_format($p['costo_adicional_total'], 2) ?></span>
-                                </div>
-                            </div>
+        <!-- Cajas de Información -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-lg-10">
+                <div class="row g-4">
+                    
+                    <!-- Caja Stock -->
+                    <div class="col-md-4">
+                        <div class="price-box" style="background-color: #FBF9F6; border: 1px solid var(--borde-suave);">
+                            <span class="box-label" style="background-color: #EAE3DB; color: #5A4A44;">STOCK</span>
+                            <div class="box-value" style="color: var(--texto-oscuro);"><?= esc($p['cantidad_producida']) ?></div>
+                            <span class="box-subtext">Unidades disponibles</span>
                         </div>
                     </div>
+
+                    <!-- Caja Costo -->
+                    <div class="col-md-4">
+                        <div class="price-box costo">
+                            <span class="box-label">INVERSIÓN RECETA</span>
+                            <div class="box-value">$ <?= number_format($p['costo_total_lote'], 2, '.', ',') ?></div>
+                            <span class="box-subtext">Costo total del lote</span>
+                        </div>
+                    </div>
+
+                    <!-- Caja PVP -->
+                    <div class="col-md-4">
+                        <div class="price-box precio">
+                            <span class="box-label">PVP TOTAL</span>
+                            <div class="box-value">$ <?= number_format($p['costo_adicional_total'], 2, '.', ',') ?></div>
+                            <span class="box-subtext">Precio de venta sugerido</span>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>
+
+        <!-- Notas o aclaraciones (opcional) -->
+        <div class="row justify-content-center mt-5">
+            <div class="col-lg-10 text-center">
+                <p class="text-muted small">
+                    <i class="fa-solid fa-circle-info me-1"></i> 
+                    El costo unitario de cada porción es de <strong>$<?= number_format($p['costo_unitario'], 2, '.', ',') ?></strong>.
+                </p>
+            </div>
+        </div>
+
     </div>
 </div>
 
+<?= $this->endSection() ?>
+
+<?= $this->section('styles') ?>
+<link rel="stylesheet" href="<?= base_url('assets/css/recetas.css') ?>">
+<style>
+    @media print {
+        .btn, .btn-volver { display: none !important; }
+        body { background-color: #FFFFFF !important; background-image: none !important; }
+        .view-recipe-card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+        .price-box { border: 1px solid #ddd !important; }
+    }
+</style>
 <?= $this->endSection() ?>

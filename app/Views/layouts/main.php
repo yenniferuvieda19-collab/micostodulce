@@ -3,115 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Costo Dulce | Panel</title>
+    <title>Punto Cocina | Panel</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap y FontAwesome -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <style>
-        :root {
-            --rosa-logo: #f26185;
-            --marron-logo: #825a42;
-            --azul-logo: #0fa7ee;
-        }
-
-        /* Mejoré el footer */
-        body { 
-            font-family: 'Montserrat', sans-serif; 
-            min-height: 100vh; 
-            margin: 0;
-            display: flex;
-            flex-direction: column; /* Esto permite que el contenido empuje al footer */
-        }
-        
-        .auth-bg {
-            background-image: url('<?= base_url("assets/img/backgrounds/fondo-login.jpg") ?>'); 
-            background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;
-        }
-
-        .navbar { height: 80px; background-color: var(--rosa-logo) !important; border-bottom: 3px solid var(--marron-logo); }
-        .navbar .container-fluid { padding-left: 60px !important; padding-right: 40px !important; }
-        .navbar-brand { font-family: 'Playfair Display', serif !important; font-size: 1.8rem; display: flex; align-items: center; }
-
-        .logo-cupcake-container {
-            background-color: white; width: 50px; height: 50px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; margin-right: 15px;
-        }
-
-        main.container { 
-            background-color: transparent !important; 
-            padding: 20px; 
-            margin-top: 20px;
-            flex: 1 0 auto; /* Esto arregla el error de yenni y empuja el footer hacia abajo */
-        }
-
-        .glass-card {
-            background-color: rgba(255, 255, 255, 0.95) !important; 
-            border-radius: 20px !important; padding: 20px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1) !important;
-        }
-
-        .btn-dulce-rosa { background-color: #f26185 !important; color: white !important; border: none !important; font-weight: 600; }
-        .btn-dulce-marron { background-color: #825a42 !important; color: white !important; border: none !important; font-weight: 600; }
-
-        /* mi estilo de footer */
-        footer {
-            flex-shrink: 0; /* Evita que el footer se encoja */
-            background-color: rgba(255, 255, 255, 0.9);
-            border-top: 2px solid var(--marron-logo);
-        }
-
-        @keyframes beat {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-        }
-        .heart-beat { color: var(--rosa-logo); display: inline-block; animation: beat 1.5s infinite; }
-    </style>
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="<?= base_url('assets/css/estilos.css') ?>">
+    
+    <?= $this->renderSection('styles') ?>
 </head>
 <body class="auth-bg">
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="<?= base_url() ?>">
-                <div class="logo-cupcake-container"><i class="fa-solid fa-cake-candles" style="color: var(--rosa-logo);"></i></div>
-                <span>Mi Costo Dulce</span>
-            </a>
-            <?php if (session()->get('isLoggedIn')): ?>
-                <div class="ms-auto">
-                    <a class="btn btn-light btn-sm rounded-pill fw-bold" href="<?= base_url('salir') ?>">Cerrar Sesión</a>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container-fluid px-4">
+            
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center" href="<?= base_url('panel') ?>">
+                <div class="logo-circle me-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 11h16a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z"></path>
+                        <path d="M6 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"></path>
+                    </svg>
                 </div>
-            <?php endif; ?>
+                <span class="brand-text">Punto Cocina</span>
+            </a>
+            
+            <!-- Toggler -->
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menú -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 custom-nav-links gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link <?= (uri_string() == 'panel' || uri_string() == '') ? 'active' : '' ?>" href="<?= base_url('panel') ?>">
+                            <i class="fa-solid fa-house me-1"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= (strpos(uri_string(), 'ingredientes') !== false) ? 'active' : '' ?>" href="<?= base_url('ingredientes') ?>">
+                            <i class="fa-solid fa-box me-1"></i> Insumos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= (strpos(uri_string(), 'gastos') !== false) ? 'active' : '' ?>" href="<?= base_url('gastos') ?>">
+                            <i class="fa-regular fa-file-lines me-1"></i> Costos indirectos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= (strpos(uri_string(), 'inventario') !== false) ? 'active' : '' ?>" href="<?= base_url('inventario') ?>">
+                            <i class="fa-solid fa-blender me-1"></i> Producción
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= (strpos(uri_string(), 'recetas') !== false) ? 'active' : '' ?>" href="<?= base_url('recetas') ?>">
+                            <i class="fa-solid fa-book-open me-1"></i> Mis recetas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                   <a class="nav-link <?= (strpos(uri_string(), 'ventas') !== false) ? 'active' : '' ?>" href="<?= base_url('ventas') ?>">
+                   <i class="fa-solid fa-cash-register me-1"></i> Ventas
+                   </a>
+                  </li>
+                </ul>
+                
+                <!-- Zona derecha: Notificaciones + Avatar + Logout -->
+                <div class="d-flex align-items-center gap-3 ms-lg-3 mt-3 mt-lg-0">
+                    <?php if (session()->get('isLoggedIn')): ?>
+                        
+                        <div class="user-pill">
+                            <div class="avatar-circle">
+                                <?php 
+                                    $nombre = session()->get('Nombre') ?? 'Usuario';
+                                    echo strtoupper(substr($nombre, 0, 1));
+                                ?>
+                            </div>
+                            <div class="user-info d-none d-md-block">
+                                <span class="user-name"><?= esc(session()->get('Nombre') ?? 'Usuario') ?></span>
+                                <span class="user-role">Repostera</span>
+                            </div>
+                        </div>
+                        <a class="btn-logout" href="<?= base_url('salir') ?>" title="Cerrar Sesión">
+                            <i class="fa-solid fa-power-off"></i>
+                        </a>
+                    <?php endif; ?>
+                </div>
+            </div>
         </div>
     </nav>
 
-    <main class="container">
-        <?= $this->renderSection('contenido') ?>
-    </main>
+    <!-- Contenido -->
+    <div class="app-background">
+        <main class="container py-4">
+            <?= $this->renderSection('contenido') ?>
+        </main>
+    </div>
 
-    <footer class="text-center py-3">
-        <div class="container">
-            <p class="mb-0" style="font-family: 'Quicksand', sans-serif; color: var(--marron-logo); font-weight: 700;">
-                Hecho con <i class="fa-solid fa-heart heart-beat"></i> para 
-                <span style="font-family: 'Playfair Display', serif; color: var(--rosa-logo);">Dulce Capricho</span>
-            </p>
-            <small class="text-muted" style="font-size: 0.7rem;">&copy; <?= date('Y') ?> Mi Costo Dulce</small>
-        </div>
-    </footer>
-
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script>
-        function confirmarEliminacion(id, url) {
-            Swal.fire({
-                title: '¿Eliminar?',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#825a42',
-                confirmButtonText: 'Sí, borrar',
-                cancelButtonText: 'Cancelar'
-            }).then((result) => { if (result.isConfirmed) window.location.href = url + '/' + id; });
-        }
-    </script>
+    <script src="<?= base_url('assets/js/scripts.js') ?>"></script>
     <?= $this->renderSection('scripts') ?>
 </body>
 </html>

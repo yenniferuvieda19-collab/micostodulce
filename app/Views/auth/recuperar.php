@@ -2,52 +2,74 @@
 
 <?= $this->section('contenido') ?>
 
-<div class="row justify-content-center w-100 g-0">
-    <div class="col-11 col-sm-8 col-md-6 col-lg-4">
-        
-        <?php if (session()->getFlashdata('error')): ?>
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                <?= session()->getFlashdata('error') ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        <?php endif; ?>
+<div class="auth-container">
+    
+    <!-- LADO IZQUIERDO -->
+    <div class="auth-left">
+        <div class="auth-left-logo">
+            <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+            Punto Cocina
+        </div>
+        <div class="auth-left-center">
+            <img src="<?= base_url('assets/img/login-illustration.png') ?>" alt="Ilustración cocina">
+            <div class="subtitle">Recupera tu acceso</div>
+            <h1>Vuelve a <br><span class="italic">tu cocina.</span></h1>
+            <p>No te preocupes, te ayudaremos a recuperar tu contraseña en un momento.</p>
+        </div>
+        <div class="auth-left-footer"><span class="dot"></span>Gestión para tu negocio gastronómico</div>
+    </div>
 
-        <?php if (session()->getFlashdata('mensaje')): ?>
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <?= session()->getFlashdata('mensaje') ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <!-- LADO DERECHO -->
+    <div class="auth-right">
+        <div class="auth-form-wrapper">
+            
+            <div class="auth-badge">
+                <i class="fa-solid fa-circle" style="font-size: 6px;"></i> Recuperar contraseña
             </div>
-        <?php endif; ?>
 
-        <div class="card border-0 shadow-lg" style="border-radius: 20px;">
-            <div class="card-body p-4 p-md-5">
-                <div class="text-center mb-4">
-                    <i class="fa-solid fa-key fa-3x mb-3 cupcake-icon" style="color: var(--rosa-logo);"></i>
-                    <h4 class="fw-bold" style="color: var(--negro-logo);">Recuperar acceso</h4>
-                    <p class="text-muted small">Te enviaremos las instrucciones a tu correo</p>
+            <h2>Recuperar<br>acceso.</h2>
+            <p class="subtitle">Te enviaremos un enlace a tu correo registrado.</p>
+
+            <?php if (session()->getFlashdata('error')): ?>
+                <div class="auth-alert error">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <div><?= session()->getFlashdata('error') ?></div>
+                </div>
+            <?php endif; ?>
+
+            <?php if (session()->getFlashdata('mensaje')): ?>
+                <div class="auth-alert success">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <div><?= session()->getFlashdata('mensaje') ?></div>
+                </div>
+            <?php endif; ?>
+
+            <form action="<?= base_url('auth/enviar-recuperacion') ?>" method="POST">
+                <?= csrf_field() ?>
+
+                <div class="auth-label-row">
+                    <label for="email">Correo registrado</label>
+                </div>
+                <div class="auth-input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" name="email" id="email" placeholder="tu@correo.com" value="<?= old('email') ?>" required>
                 </div>
 
-                <form action="<?= base_url('auth/enviar-recuperacion') ?>" method="POST">
-                    <?= csrf_field() ?>
+                <button type="submit" class="btn-auth-primary">
+                    Enviar enlace <i class="fa-solid fa-arrow-right"></i>
+                </button>
 
-                    <div class="mb-4">
-                        <label class="form-label small fw-bold">Correo registrado</label>
-                        <input type="email" name="email" class="form-control form-control-lg fs-6" placeholder="ejemplo@correo.com" value="<?= old('email') ?>" required>
-                    </div>
+                <div class="auth-footer">
+                    <a href="<?= base_url('login') ?>"><i class="fa-solid fa-arrow-left me-1"></i> Volver al inicio</a>
+                </div>
+            </form>
 
-                    <button type="submit" class="btn btn-primary w-100 btn-lg mb-3 shadow-sm fw-bold">
-                        ENVIAR ENLACE
-                    </button>
-
-                    <div class="text-center">
-                        <a href="<?= base_url('login') ?>" class="text-muted small text-decoration-none">
-                            <i class="fa-solid fa-arrow-left me-1"></i> Volver al inicio
-                        </a>
-                    </div>
-                </form>
-            </div>
         </div>
     </div>
 </div>
 
+<?= $this->endSection() ?>
+
+<?= $this->section('styles') ?>
+<link rel="stylesheet" href="<?= base_url('assets/css/auth.css') ?>">
 <?= $this->endSection() ?>

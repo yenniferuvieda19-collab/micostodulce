@@ -2,92 +2,122 @@
 
 <?= $this->section('contenido') ?>
 
-<div class="row">
-    <div class="col-12 mb-4">
-        <a href="<?= base_url('recetas') ?>" class="text-decoration-none text-muted small">
-            <i class="fa-solid fa-arrow-left me-1"></i> Volver a mis recetas
-        </a>
-    </div>
+<div class="container-fluid px-0 py-4">
 
-    <div class="col-lg-8">
-        <div class="card border-0 shadow-sm mb-4">
-            <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
-                    <h2 class="fw-bold mb-0" style="color: var(--negro-logo);"><?= esc($receta['nombre_postre']) ?></h2>
-                    <span class="badge rounded-pill p-2 px-3" style="background-color: var(--azul-logo); color: white;">
-                        Rinde: <?= esc($receta['porciones']) ?> unidades
-                    </span>
-                </div>
-
-                <h6 class="fw-bold text-uppercase small text-muted mb-3">Desglose de insumos</h6>
-                <div class="table-responsive">
-                    <table class="table table-borderless align-middle">
-                        <thead>
-                            <tr class="small text-muted border-bottom">
-                                <th>Ingrediente</th>
-                                <th>Cantidad usada</th>
-                                <th class="text-end">Costo proporcional</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php if (!empty($ingredientes_receta)): ?>
-                                <?php foreach ($ingredientes_receta as $ing): ?>
-                                    <tr>
-                                        <td><?= esc($ing['nombre']) ?></td>
-                                        <td><?= esc($ing['cantidad_usada']) ?> <?= esc($ing['unidad_medida']) ?></td>
-                                        <td class="text-end fw-bold">$ <?= number_format($ing['costo_proporcional'], 2) ?></td>
-                                    </tr>
-                                <?php endforeach; ?>
-                            <?php else: ?>
-                                <tr>
-                                    <td colspan="3" class="text-center text-muted small py-3">No hay ingredientes registrados.</td>
-                                </tr>
-                            <?php endif; ?>
-                        </tbody>
-                        <tfoot>
-                            <tr class="border-top">
-                                <td colspan="2" class="fw-bold text-end">Subtotal Ingredientes:</td>
-                                <td class="text-end fw-bold text-primary">$ <?= number_format($receta['costo_ingredientes'], 2) ?></td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </div>
-            </div>
+    <!-- Barra superior de acciones -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3" style="max-width: 900px; margin: 0 auto;">
+        <div>
+            <a href="<?= base_url('recetas') ?>" class="btn btn-volver text-decoration-none shadow-sm">
+                <i class="fa-solid fa-arrow-left me-2"></i> Volver
+            </a>
         </div>
-    </div>
 
-    <div class="col-lg-4">
-        <div class="card border-0 shadow-sm text-center p-4" style="border-top: 5px solid var(--rosa-logo) !important;">
-            <p class="text-muted small text-uppercase mb-1">Costo total de producción</p>
-            <h2 class="fw-bold mb-4" style="color: var(--azul-logo);">$ <?= number_format($receta['costo_ingredientes'], 2) ?></h2>
-
-            <div class="p-3 rounded mb-4" style="background-color: #f4f9fa;">
-                <p class="text-muted small mb-1">Costo por unidad</p>
-                <?php 
-                    $porciones = ($receta['porciones'] > 0) ? $receta['porciones'] : 1;
-                    $costoPorUnidad = $receta['costo_ingredientes'] / $porciones;
-                ?>
-                <h4 class="fw-bold mb-0" style="color: #ee1d6dff;">$ <?= number_format($costoPorUnidad, 2) ?></h4>
-            </div>
-
-            <button class="btn btn-outline-dark w-100 mb-2 rounded-pill" onclick="window.print()">
-                <i class="fa-solid fa-print me-2"></i>Imprimir Receta
+        <div class="d-flex gap-2">
+            <button onclick="window.print()" class="btn btn-volver shadow-sm">
+                <i class="fa-solid fa-print me-2"></i> Imprimir
             </button>
-            
-            <a href="<?= base_url('recetas/editar/' . $receta['Id_receta']) ?>" class="btn btn-primary w-100 rounded-pill" style="background-color: var(--azul-logo); border: none;">
-                <i class="fa-solid fa-pen-to-square me-2"></i>Editar Datos
+            <a href="<?= base_url('recetas/editar/' . $receta['Id_receta']) ?>" class="btn btn-primary rounded-pill px-4 shadow-sm" style="background-color: var(--vino); border: none;">
+                <i class="fa-solid fa-pen me-2"></i> Editar
             </a>
         </div>
     </div>
+
+    <!-- Tarjeta Blanca Principal -->
+    <div class="view-recipe-card">
+        
+        <!-- Encabezado de la receta -->
+        <div class="text-center mb-5">
+            <h1 class="view-recipe-title"><?= esc($receta['nombre_postre']) ?></h1>
+            <span class="badge-porciones">
+                <i class="fa-solid fa-chart-pie me-2 text-muted"></i><?= esc($receta['porciones']) ?> Porciones
+            </span>
+        </div>
+
+        <!-- Lista de Ingredientes -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-7">
+                <h5 class="fw-bold mb-3 text-dark border-bottom pb-2" style="font-size: 1.1rem;">
+                    <i class="fa-solid fa-basket-shopping me-2 text-muted"></i>Ingredientes
+                </h5>
+                
+                <ul class="ingredient-list">
+                    <?php if (!empty($detalles)): ?>
+                        <?php foreach ($detalles as $det): ?>
+                            <?php
+                            $lbl = 'Und';
+                            $cant = (float)$det['cantidad_requerida'];
+                            switch ($det['Id_unidad_base']) {
+                                case 1: $lbl = 'g'; break;
+                                case 2: $lbl = 'Kg'; break;
+                                case 3: $lbl = 'ml'; break;
+                                case 4: $lbl = 'Lt'; break;
+                            }
+                            ?>
+                            <li>
+                                <span><?= esc($det['nombre_ingrediente']) ?></span>
+                                <span><?= $cant ?> <?= $lbl ?></span>
+                            </li>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <li class="text-muted justify-content-center">No hay ingredientes registrados en esta receta.</li>
+                    <?php endif; ?>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Cajas de Costo y Precio -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-lg-7">
+                <div class="row g-4">
+                    
+                    <!-- Caja Costo de Inversión -->
+                    <div class="col-md-6">
+                        <div class="price-box costo">
+                            <span class="box-label">COSTO DE INVERSIÓN</span>
+                            <div class="box-value">$ <?= number_format($receta['costo_ingredientes'], 2, '.', ',') ?></div>
+                            <span class="box-subtext">Total Insumos</span>
+                        </div>
+                    </div>
+
+                    <!-- Caja Precio de Venta -->
+                    <div class="col-md-6">
+                        <div class="price-box precio">
+                            <span class="box-label">PRECIO VENTA</span>
+                            <div class="box-value">$ <?= number_format($receta['precio_venta_sug'], 2, '.', ',') ?></div>
+                            <span class="box-subtext">Sugerido (Final)</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Notas adicionales -->
+        <?php if (!empty($receta['notas'])): ?>
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <div class="p-4 rounded-4 bg-light border mt-4">
+                        <h6 class="fw-bold mb-2 text-dark"><i class="fa-solid fa-sticky-note me-2 text-warning"></i>Notas de preparación</h6>
+                        <p class="mb-0 text-muted" style="font-size: 0.9rem; line-height: 1.6;"><?= nl2br(esc($receta['notas'])) ?></p>
+                    </div>
+                </div>
+            </div>
+        <?php endif; ?>
+
+    </div>
 </div>
 
+<?= $this->endSection() ?>
+
+<?= $this->section('styles') ?>
+<link rel="stylesheet" href="<?= base_url('assets/css/recetas.css') ?>">
 <style>
-    .text-rosa { color: #ee1d6dff; }
-    
+    /* Ocultar botones y ajustar fondo al imprimir */
     @media print {
-        .btn, .text-muted.small, i { display: none !important; }
-        .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+        .btn, .btn-volver { display: none !important; }
+        body { background-color: #FFFFFF !important; background-image: none !important; }
+        .view-recipe-card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+        .price-box { border: 1px solid #ddd !important; }
     }
 </style>
-
 <?= $this->endSection() ?>

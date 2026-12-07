@@ -2,53 +2,43 @@
 
 <?= $this->section('contenido') ?>
 
-<div class="row justify-content-center py-2 py-md-4 px-2">
-    <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+<!-- Div oculto para capturar el mensaje de éxito en el JS -->
+<?php if (session()->getFlashdata('mensaje_exito')): ?>
+    <div id="flash-mensaje-exito" data-mensaje="<?= session()->getFlashdata('mensaje_exito') ?>" style="display:none;"></div>
+<?php endif; ?>
 
-        <div class="card shadow border-0 rounded-4">
-            <div class="card-header py-3 bg-white border-bottom-0 rounded-4">
-                <div class="d-flex justify-content-between align-items-center">
-                    
-                    <div class="d-flex align-items-center">
-                        <i class="fa-solid fa-basket-shopping me-2 fa-lg" style="color: var(--marron-logo);"></i>
-                        <h4 class="mb-0 fw-bold" style="color: var(--marron-logo); line-height: 1.2;">
-                            Registrar Ingrediente o Insumo
-                        </h4>
-                    </div>
+<div class="container-fluid px-0">
 
-                    <a href="<?= base_url('ingredientes') ?>" class="btn btn-sm text-secondary hover-zoom">
-                        <i class="fa-solid fa-xmark fa-lg"></i>
-                    </a>
-                </div>
-            </div>
+    <!-- Encabezado (Hero) con fondo blanco puro -->
+    <div class="page-hero mb-4 bg-white">
+        <div class="header-icon bg-pastel-rosa text-vino mb-3" style="width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+            <i class="fa-solid fa-box"></i>
+        </div>
+        <span class="eyebrow" style="color: var(--vino); opacity: 0.8;">Despensa y compras</span>
+        <h1 class="mt-2 mb-2">Nuevo insumo</h1>
+        <p>Organiza tus ingredientes, presentaciones y costos de compra.</p>
+    </div>
 
-            <div class="card-body p-3 p-sm-4 p-md-5 pt-2">
-
-                <?php if (session()->getFlashdata('error')): ?>
-                    <div class="alert alert-danger shadow-sm border-0 mb-4 animate__animated animate__headShake">
-                        <i class="fa-solid fa-circle-exclamation me-2"></i><?= session()->getFlashdata('error') ?>
-                    </div>
-                <?php endif; ?>
-
+    <!-- Formulario Centrado -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-12 col-md-10 col-lg-8">
+            <div class="card border-0 shadow-sm p-4 p-md-5">
+                <h5 class="fw-bold mb-4" style="font-family: 'Playfair Display', serif;">Datos del insumo</h5>
+                
                 <form action="<?= base_url('ingredientes/guardar') ?>" method="POST">
-                    
                     <div class="mb-4">
-                        <label class="form-label fw-bold text-secondary small text-uppercase">Nombre del Ingrediente o Insumo</label>
-                        <div class="input-group input-group-lg">
-                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-tag text-muted"></i></span>
-                            <input type="text" name="nombre" class="form-control border-start-0 ps-0 fs-6" placeholder="Ej: Harina, Huevos, Envase, Caja..." required>
-                        </div>
+                        <label class="form-label fw-bold text-muted small">Nombre del ingrediente o insumo</label>
+                        <input type="text" name="nombre" class="form-control custom-input" placeholder="Ej: Harina de trigo, Huevos..." required>
                     </div>
 
-                    <div class="row g-3">
-                        <div class="col-12 col-sm-6">
-                            <label class="form-label fw-bold text-secondary small text-uppercase">Cantidad del Paquete</label>
-                            <input type="number" step="0.01" name="cantidad" class="form-control form-control-lg fs-6" placeholder="Ej: 1000 o 50" required>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-muted small">Cantidad del paquete</label>
+                            <input type="number" step="0.01" name="cantidad" id="cantidad" class="form-control custom-input" placeholder="Ej: 1000" required>
                         </div>
-
-                        <div class="col-12 col-sm-6">
-                            <label class="form-label fw-bold text-secondary small text-uppercase">Medida</label>
-                            <select name="unidad_id" class="form-select form-select-lg fs-6" required>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-muted small">Unidad de medida</label>
+                            <select name="unidad_id" id="unidad_id" class="form-select custom-input" required>
                                 <option value="" selected disabled>Seleccionar...</option>
                                 <?php foreach ($unidades as $unidad): ?>
                                     <option value="<?= $unidad['Id_unidad'] ?>">
@@ -57,58 +47,37 @@
                                 <?php endforeach; ?>
                             </select>
                         </div>
-
-                        <div class="col-12">
-                            <label class="form-label fw-bold text-secondary small text-uppercase mt-2">Precio Total Pagado</label>
-                            <div class="input-group input-group-lg shadow-sm rounded">
-                                <span class="input-group-text bg-success text-white border-0 px-4">$</span>
-                                <input type="number" step="0.01" name="precio" class="form-control border-success fs-4 fw-bold text-success" placeholder="0.00" required>
-                            </div>
-                            <div class="form-text text-muted small">
-                                <i class="fa-solid fa-circle-info me-1"></i>Ingresa el valor total que pagaste por el paquete completo.
-                            </div>
-                        </div>
                     </div>
 
-                    <div class="d-grid gap-2 mt-5">
-                        <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow fw-bold p-3" style="background-color: var(--marron-logo); border-color: var(--marron-logo);">
-                            <i class="fa-solid fa-floppy-disk me-2"></i>GUARDAR REGISTRO
-                        </button>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-muted small">Precio total pagado ($)</label>
+                        <input type="number" step="0.01" name="precio" id="precio" class="form-control custom-input" placeholder="0.00" required>
                     </div>
 
+                    <!-- Caja de costo calculado (Se actualiza con ingredientes.js) -->
+                    <div class="costo-calculado-box mb-4">
+                        Costo por unidad: <span id="costo-unitario">0.000 $ / unidad</span>
+                    </div>
+
+                    <hr class="my-4 text-muted opacity-25">
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="<?= base_url('ingredientes') ?>" class="btn btn-light px-4">Cancelar</a>
+                        <button type="submit" class="btn btn-primary px-4">Guardar registro</button>
+                    </div>
                 </form>
             </div>
         </div>
-
     </div>
 </div>
 
-<style>
-    body {
-        background-image: linear-gradient(rgba(255, 255, 255, 0.75), 
-            rgba(255, 255, 255, 0.75)), 
-            url('<?= base_url('assets/img/backgrounds/fondo-login.jpg') ?>') !important;
-        background-size: cover !important; 
-        background-position: center !important; 
-        background-attachment: fixed !important; 
-        background-repeat: no-repeat !important; 
-    }
+<?= $this->endSection() ?>
 
-    main, .wrapper, #content { background: transparent !important; }
+<?= $this->section('styles') ?>
+<link rel="stylesheet" href="<?= base_url('assets/css/ingredientes.css') ?>">
+<?= $this->endSection() ?>
 
-    .card {
-        background-color: rgba(255, 255, 255, 0.95) !important; 
-        backdrop-filter: blur(10px); 
-        border-radius: 20px; 
-        border: none !important; 
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
-    }
-
-    .hover-zoom:hover {
-        transform: scale(1.1);
-        color: #dc3545 !important;
-        transition: all 0.2s ease;
-    }
-</style>
-
+<?= $this->section('scripts') ?>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="<?= base_url('assets/js/ingredientes.js') ?>"></script>
 <?= $this->endSection() ?>
